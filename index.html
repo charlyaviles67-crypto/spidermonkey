@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Spider Monkey ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:-apple-system, BlinkMacSystemFont, sans-serif;
+    background:#ffd6eb;
+    overflow:hidden;
+}
+
+/* CHAT ESTILO IPHONE */
+.chat{
+    max-width:420px;
+    margin:40px auto;
+    padding:15px;
+}
+
+.bubble{
+    padding:12px 16px;
+    border-radius:20px;
+    margin:10px 0;
+    max-width:80%;
+    font-size:18px;
+}
+
+.me{
+    background:#ff2e63;
+    color:white;
+    margin-left:auto;
+}
+
+.them{
+    background:white;
+}
+
+/* BOTONES */
+.center{
+    text-align:center;
+    margin-top:20px;
+}
+
+button{
+    font-size:20px;
+    padding:14px 28px;
+    margin:10px;
+    border:none;
+    border-radius:20px;
+}
+
+#yes{ background:#ff2e63; color:white; }
+#no{ background:#999; color:white; }
+
+/* CORAZONES FLOTANDO */
+.heart{
+    position:absolute;
+    bottom:-20px;
+    animation:float 6s linear infinite;
+}
+@keyframes float{
+    to{ transform:translateY(-110vh); opacity:0; }
+}
+
+/* JUEGO */
+.game{
+    text-align:center;
+    margin-top:40px;
+}
+
+.tapHeart{
+    position:absolute;
+    font-size:40px;
+    cursor:pointer;
+}
+
+/* CONFETI */
+.confetti{
+    position:absolute;
+    width:8px;
+    height:8px;
+    animation:fall 4s linear infinite;
+}
+@keyframes fall{
+    to{ transform:translateY(100vh) rotate(720deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+<div class="chat">
+<div class="bubble them">Hola Spider Monkey 🐒💖</div>
+<div class="bubble me">Tengo algo muy importante que preguntarte...</div>
+<div class="bubble me">¿Quieres ser mi Valentine? 💘</div>
+</div>
+
+<div class="center">
+<button id="yes">SÍ ❤️</button>
+<button id="no">NO 😢</button>
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3">
+</audio>
+
+<script>
+const app = document.getElementById("app");
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const music = document.getElementById("music");
+
+let scale = 1;
+
+/* MUSICA AL TOCAR */
+document.body.addEventListener("click", ()=>{
+    music.play().catch(()=>{});
+},{once:true});
+
+/* BOTON NO SE HACE PEQUEÑO */
+noBtn.onclick=()=>{
+    scale -= 0.15;
+    if(scale<=0.1) noBtn.style.display="none";
+    else noBtn.style.transform=`scale(${scale})`;
+};
+
+/* MINIJUEGO ANTES DEL SI */
+yesBtn.onclick=()=>{
+    iniciarJuego();
+};
+
+function iniciarJuego(){
+    app.innerHTML=`
+        <div class="game">
+        <h2>Toca 5 corazones para demostrar tu amor 💖</h2>
+        <p id="score">0 / 5</p>
+        </div>
+    `;
+
+    let puntos=0;
+
+    function crearCorazon(){
+        const h=document.createElement("div");
+        h.className="tapHeart";
+        h.innerHTML="💖";
+        h.style.left=Math.random()*90+"vw";
+        h.style.top=Math.random()*80+"vh";
+
+        h.onclick=()=>{
+            puntos++;
+            document.getElementById("score").textContent=puntos+" / 5";
+            h.remove();
+            if(puntos>=5) ganar();
+        };
+
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),2000);
+    }
+
+    const intervalo=setInterval(crearCorazon,700);
+
+    function ganar(){
+        clearInterval(intervalo);
+        mostrarFinal();
+    }
+}
+
+/* FINAL */
+function mostrarFinal(){
+    document.body.innerHTML=`
+        <h1 style="text-align:center;margin-top:120px;color:#ff2e63">
+        Spider Monkey 💖
+        </h1>
+        <h2 style="text-align:center">
+        Ahora oficialmente eres mi Valentine 😍
+        </h2>
+    `;
+    lanzarConfeti();
+}
+
+/* CONFETI */
+function lanzarConfeti(){
+    for(let i=0;i<150;i++){
+        const c=document.createElement("div");
+        c.className="confetti";
+        c.style.left=Math.random()*100+"vw";
+        c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+        c.style.animationDuration=(2+Math.random()*3)+"s";
+        document.body.appendChild(c);
+    }
+}
+
+/* CORAZONES FLOTANDO FONDO */
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💗";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(15+Math.random()*25)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
